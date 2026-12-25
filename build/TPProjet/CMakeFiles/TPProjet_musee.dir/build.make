@@ -52,10 +52,10 @@ RM = C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage"
+CMAKE_SOURCE_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build"
+CMAKE_BINARY_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build
 
 # Include any dependencies generated for this target.
 include TPProjet/CMakeFiles/TPProjet_musee.dir/depend.make
@@ -68,155 +68,184 @@ include TPProjet/CMakeFiles/TPProjet_musee.dir/progress.make
 # Include the compile flags for this target's objects.
 include TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
 
-TPProjet/assets/models/cornell_box.mtl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/assets/models/cornell_box.mtl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Copying \"TPProjet/../assets/models/cornell_box.mtl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/../assets/models/cornell_box.mtl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/../assets/models/cornell_box.mtl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/../assets/models/cornell_box.mtl"
+TPProjet/assets/models/cornell_box.mtl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/assets/models/cornell_box.mtl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying \"TPProjet/../assets/models/cornell_box.mtl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/../assets/models/cornell_box.mtl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/../assets/models/cornell_box.mtl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/../assets/models/cornell_box.mtl
 
-TPProjet/assets/models/cornell_box.obj_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/assets/models/cornell_box.obj
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Copying \"TPProjet/../assets/models/cornell_box.obj\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/../assets/models/cornell_box.obj_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/../assets/models/cornell_box.obj" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/../assets/models/cornell_box.obj"
+TPProjet/assets/models/cornell_box.obj_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/assets/models/cornell_box.obj
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Copying \"TPProjet/../assets/models/cornell_box.obj\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/../assets/models/cornell_box.obj_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/../assets/models/cornell_box.obj C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/../assets/models/cornell_box.obj
 
-TPProjet/assets/models/cube.mtl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/assets/models/cube.mtl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Copying \"TPProjet/../assets/models/cube.mtl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/../assets/models/cube.mtl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/../assets/models/cube.mtl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/../assets/models/cube.mtl"
+TPProjet/assets/models/cube.mtl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/assets/models/cube.mtl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Copying \"TPProjet/../assets/models/cube.mtl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/../assets/models/cube.mtl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/../assets/models/cube.mtl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/../assets/models/cube.mtl
 
-TPProjet/assets/models/cube.obj_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/assets/models/cube.obj
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Copying \"TPProjet/../assets/models/cube.obj\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/../assets/models/cube.obj_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/../assets/models/cube.obj" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/../assets/models/cube.obj"
+TPProjet/assets/models/cube.obj_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/assets/models/cube.obj
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Copying \"TPProjet/../assets/models/cube.obj\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/../assets/models/cube.obj_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/../assets/models/cube.obj C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/../assets/models/cube.obj
 
-TPProjet/DUMMY_TPProjet/shaders/basic3D.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/basic3D.fs.glsl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Copying \"TPProjet/shaders/basic3D.fs.glsl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/shaders/basic3D.fs.glsl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/basic3D.fs.glsl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/shaders/basic3D.fs.glsl"
+TPProjet/DUMMY_TPProjet/shaders/basic3D.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/basic3D.fs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Copying \"TPProjet/shaders/basic3D.fs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/basic3D.fs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/basic3D.fs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/basic3D.fs.glsl
 
-TPProjet/DUMMY_TPProjet/shaders/basic3D.vs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/basic3D.vs.glsl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Copying \"TPProjet/shaders/basic3D.vs.glsl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/shaders/basic3D.vs.glsl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/basic3D.vs.glsl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/shaders/basic3D.vs.glsl"
+TPProjet/DUMMY_TPProjet/shaders/basic3D.vs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/basic3D.vs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Copying \"TPProjet/shaders/basic3D.vs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/basic3D.vs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/basic3D.vs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/basic3D.vs.glsl
 
-TPProjet/DUMMY_TPProjet/shaders/shader.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/shader.fs.glsl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Copying \"TPProjet/shaders/shader.fs.glsl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/shaders/shader.fs.glsl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/shader.fs.glsl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/shaders/shader.fs.glsl"
+TPProjet/DUMMY_TPProjet/shaders/shader.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/shader.fs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Copying \"TPProjet/shaders/shader.fs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/shader.fs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/shader.fs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/shader.fs.glsl
 
-TPProjet/DUMMY_TPProjet/shaders/triangle.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/triangle.fs.glsl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Copying \"TPProjet/shaders/triangle.fs.glsl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/shaders/triangle.fs.glsl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/triangle.fs.glsl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/shaders/triangle.fs.glsl"
+TPProjet/DUMMY_TPProjet/shaders/skybox.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/skybox.fs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Copying \"TPProjet/shaders/skybox.fs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/skybox.fs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/skybox.fs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/skybox.fs.glsl
 
-TPProjet/DUMMY_TPProjet/shaders/triangle.vs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/triangle.vs.glsl
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Copying \"TPProjet/shaders/triangle.vs.glsl\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/TPProjet/DUMMY_TPProjet/shaders/triangle.vs.glsl_TPProjet_musee"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/shaders/triangle.vs.glsl" "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet/shaders/triangle.vs.glsl"
+TPProjet/DUMMY_TPProjet/shaders/skybox.vs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/skybox.vs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Copying \"TPProjet/shaders/skybox.vs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/skybox.vs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/skybox.vs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/skybox.vs.glsl
+
+TPProjet/DUMMY_TPProjet/shaders/triangle.fs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/triangle.fs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Copying \"TPProjet/shaders/triangle.fs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/triangle.fs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/triangle.fs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/triangle.fs.glsl
+
+TPProjet/DUMMY_TPProjet/shaders/triangle.vs.glsl_TPProjet_musee: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/triangle.vs.glsl
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Copying \"TPProjet/shaders/triangle.vs.glsl\""
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E make_directory C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/TPProjet/DUMMY_TPProjet/shaders/triangle.vs.glsl_TPProjet_musee
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E copy C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/shaders/triangle.vs.glsl C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet/shaders/triangle.vs.glsl
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/codegen:
 .PHONY : TPProjet/CMakeFiles/TPProjet_musee.dir/codegen
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
 TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/includes_CXX.rsp
-TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/Camera.cpp
+TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Camera.cpp
 TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\Camera.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\Camera.cpp.obj -c "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Camera.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\Camera.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\Camera.cpp.obj -c C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Camera.cpp
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TPProjet_musee.dir/Camera.cpp.i"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Camera.cpp" > CMakeFiles\TPProjet_musee.dir\Camera.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Camera.cpp > CMakeFiles\TPProjet_musee.dir\Camera.cpp.i
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TPProjet_musee.dir/Camera.cpp.s"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Camera.cpp" -o CMakeFiles\TPProjet_musee.dir\Camera.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Camera.cpp -o CMakeFiles\TPProjet_musee.dir\Camera.cpp.s
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
 TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/includes_CXX.rsp
-TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/Mesh.cpp
+TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Mesh.cpp
 TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\Mesh.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\Mesh.cpp.obj -c "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Mesh.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\Mesh.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\Mesh.cpp.obj -c C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Mesh.cpp
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TPProjet_musee.dir/Mesh.cpp.i"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Mesh.cpp" > CMakeFiles\TPProjet_musee.dir\Mesh.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Mesh.cpp > CMakeFiles\TPProjet_musee.dir\Mesh.cpp.i
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TPProjet_musee.dir/Mesh.cpp.s"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\Mesh.cpp" -o CMakeFiles\TPProjet_musee.dir\Mesh.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Mesh.cpp -o CMakeFiles\TPProjet_musee.dir\Mesh.cpp.s
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
 TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/includes_CXX.rsp
-TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/MuseumLayout.cpp
+TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/MuseumLayout.cpp
 TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.obj -c "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\MuseumLayout.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.obj -c C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\MuseumLayout.cpp
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.i"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\MuseumLayout.cpp" > CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\MuseumLayout.cpp > CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.i
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.s"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\MuseumLayout.cpp" -o CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\MuseumLayout.cpp -o CMakeFiles\TPProjet_musee.dir\MuseumLayout.cpp.s
+
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/includes_CXX.rsp
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Skybox.cpp
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\Skybox.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\Skybox.cpp.obj -c C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Skybox.cpp
+
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TPProjet_musee.dir/Skybox.cpp.i"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Skybox.cpp > CMakeFiles\TPProjet_musee.dir\Skybox.cpp.i
+
+TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TPProjet_musee.dir/Skybox.cpp.s"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\Skybox.cpp -o CMakeFiles\TPProjet_musee.dir\Skybox.cpp.s
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/flags.make
 TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/includes_CXX.rsp
-TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/main.cpp
+TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/main.cpp
 TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj: TPProjet/CMakeFiles/TPProjet_musee.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\main.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\main.cpp.obj -c "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\main.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj -MF CMakeFiles\TPProjet_musee.dir\main.cpp.obj.d -o CMakeFiles\TPProjet_musee.dir\main.cpp.obj -c C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\main.cpp
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TPProjet_musee.dir/main.cpp.i"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\main.cpp" > CMakeFiles\TPProjet_musee.dir\main.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\main.cpp > CMakeFiles\TPProjet_musee.dir\main.cpp.i
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TPProjet_musee.dir/main.cpp.s"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet\main.cpp" -o CMakeFiles\TPProjet_musee.dir\main.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && "C:\Program Files\mingw64\bin\g++.exe" $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet\main.cpp -o CMakeFiles\TPProjet_musee.dir\main.cpp.s
 
 # Object files for target TPProjet_musee
 TPProjet_musee_OBJECTS = \
 "CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj" \
 "CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj" \
 "CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj" \
+"CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj" \
 "CMakeFiles/TPProjet_musee.dir/main.cpp.obj"
 
 # External object files for target TPProjet_musee
 TPProjet_musee_EXTERNAL_OBJECTS =
 
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/build.make
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: glimac/libglimac.a
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: glimac/third-party/glfw/src/libglfw3.a
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: glimac/libglad.a
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/linkLibs.rsp
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/objects1.rsp
-C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX executable \"C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\bin\TPProjet_musee.exe\""
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\TPProjet_musee.dir\link.txt --verbose=$(VERBOSE)
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/build.make
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: glimac/libglimac.a
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: glimac/third-party/glfw/src/libglfw3.a
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: glimac/libglad.a
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/linkLibs.rsp
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/objects1.rsp
+C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe: TPProjet/CMakeFiles/TPProjet_musee.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX executable C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\bin\TPProjet_musee.exe"
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\TPProjet_musee.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
-TPProjet/CMakeFiles/TPProjet_musee.dir/build: C:/Users/aya20/Desktop/Master\ Gystave\ Eiffel/M2\ cours/SyntheseImage3D/Projet/Projet_SynthImage/bin/TPProjet_musee.exe
+TPProjet/CMakeFiles/TPProjet_musee.dir/build: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/bin/TPProjet_musee.exe
 .PHONY : TPProjet/CMakeFiles/TPProjet_musee.dir/build
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/clean:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build\TPProjet && $(CMAKE_COMMAND) -P CMakeFiles\TPProjet_musee.dir\cmake_clean.cmake
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet && $(CMAKE_COMMAND) -P CMakeFiles\TPProjet_musee.dir\cmake_clean.cmake
 .PHONY : TPProjet/CMakeFiles/TPProjet_musee.dir/clean
 
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/basic3D.fs.glsl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/basic3D.vs.glsl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/shader.fs.glsl_TPProjet_musee
+TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/skybox.fs.glsl_TPProjet_musee
+TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/skybox.vs.glsl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/triangle.fs.glsl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/DUMMY_TPProjet/shaders/triangle.vs.glsl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/assets/models/cornell_box.mtl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/assets/models/cornell_box.obj_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/assets/models/cube.mtl_TPProjet_musee
 TPProjet/CMakeFiles/TPProjet_musee.dir/depend: TPProjet/assets/models/cube.obj_TPProjet_musee
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\TPProjet" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\TPProjet" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\TPProjet\CMakeFiles\TPProjet_musee.dir\DependInfo.cmake" "--color=$(COLOR)" TPProjet_musee
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\TPProjet C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet\CMakeFiles\TPProjet_musee.dir\DependInfo.cmake "--color=$(COLOR)" TPProjet_musee
 .PHONY : TPProjet/CMakeFiles/TPProjet_musee.dir/depend
 

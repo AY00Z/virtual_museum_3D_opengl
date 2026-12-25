@@ -8,10 +8,11 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/Camera.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj.d"
-  "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/Mesh.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj.d"
-  "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/MuseumLayout.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj.d"
-  "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/TPProjet/main.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj.d"
+  "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Camera.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj.d"
+  "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Mesh.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj.d"
+  "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/MuseumLayout.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj.d"
+  "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/Skybox.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj.d"
+  "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/TPProjet/main.cpp" "TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj" "gcc" "TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

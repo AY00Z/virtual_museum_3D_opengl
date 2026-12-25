@@ -1,7 +1,7 @@
 glimac/CMakeFiles/glimac.dir/src/Shader.cpp.obj: \
- C:\Users\aya20\Desktop\Master\ Gystave\ Eiffel\M2\ cours\SyntheseImage3D\Projet\Projet_SynthImage\glimac\src\Shader.cpp \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/glimac/Shader.hpp \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/THIRD-~1/glfw/include/GLFW/glfw3.h \
+ C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\glimac\src\Shader.cpp \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/glimac/Shader.hpp \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glfw/include/GLFW/glfw3.h \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/stddef.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/stddef.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
@@ -108,7 +108,7 @@ glimac/CMakeFiles/glimac.dir/src/Shader.cpp.obj: \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/cstdio \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/cerrno \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.tcc \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/glimac/FilePath.hpp \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/glimac/FilePath.hpp \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios \
@@ -132,8 +132,8 @@ glimac/CMakeFiles/glimac.dir/src/Shader.cpp.obj: \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ostream.tcc \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/istream \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/istream.tcc \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/THIRD-~1/glad/include/glad/glad.h \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/THIRD-~1/glad/include/KHR/khrplatform.h \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glad/include/glad/glad.h \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glad/include/KHR/khrplatform.h \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/fstream \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/codecvt.h \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/x86_64-w64-mingw32/bits/basic_file.h \

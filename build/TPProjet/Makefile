@@ -56,10 +56,10 @@ RM = C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage"
+CMAKE_SOURCE_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build"
+CMAKE_BINARY_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -131,14 +131,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\TPProjet\\CMakeFiles\progress.marks"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" 0
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -E cmake_progress_start C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\TPProjet\\CMakeFiles\progress.marks
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/all
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/clean
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/clean
 .PHONY : clean
 
 # The main clean target
@@ -147,23 +147,23 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/preinstall
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/preinstall
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -P "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles\VerifyGlobs.cmake"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -P C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles\VerifyGlobs.cmake
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 TPProjet/CMakeFiles/TPProjet_musee.dir/rule:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/CMakeFiles/TPProjet_musee.dir/rule
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 TPProjet/CMakeFiles/TPProjet_musee.dir/rule
 .PHONY : TPProjet/CMakeFiles/TPProjet_musee.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ TPProjet_musee: TPProjet/CMakeFiles/TPProjet_musee.dir/rule
 
 # fast build rule for target.
 TPProjet_musee/fast:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/build
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/build
 .PHONY : TPProjet_musee/fast
 
 Camera.obj: Camera.cpp.obj
@@ -180,7 +180,7 @@ Camera.obj: Camera.cpp.obj
 
 # target to build an object file
 Camera.cpp.obj:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.obj
 .PHONY : Camera.cpp.obj
 
 Camera.i: Camera.cpp.i
@@ -188,7 +188,7 @@ Camera.i: Camera.cpp.i
 
 # target to preprocess a source file
 Camera.cpp.i:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.i
 .PHONY : Camera.cpp.i
 
 Camera.s: Camera.cpp.s
@@ -196,7 +196,7 @@ Camera.s: Camera.cpp.s
 
 # target to generate assembly for a file
 Camera.cpp.s:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Camera.cpp.s
 .PHONY : Camera.cpp.s
 
 Mesh.obj: Mesh.cpp.obj
@@ -204,7 +204,7 @@ Mesh.obj: Mesh.cpp.obj
 
 # target to build an object file
 Mesh.cpp.obj:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.obj
 .PHONY : Mesh.cpp.obj
 
 Mesh.i: Mesh.cpp.i
@@ -212,7 +212,7 @@ Mesh.i: Mesh.cpp.i
 
 # target to preprocess a source file
 Mesh.cpp.i:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.i
 .PHONY : Mesh.cpp.i
 
 Mesh.s: Mesh.cpp.s
@@ -220,7 +220,7 @@ Mesh.s: Mesh.cpp.s
 
 # target to generate assembly for a file
 Mesh.cpp.s:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Mesh.cpp.s
 .PHONY : Mesh.cpp.s
 
 MuseumLayout.obj: MuseumLayout.cpp.obj
@@ -228,7 +228,7 @@ MuseumLayout.obj: MuseumLayout.cpp.obj
 
 # target to build an object file
 MuseumLayout.cpp.obj:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.obj
 .PHONY : MuseumLayout.cpp.obj
 
 MuseumLayout.i: MuseumLayout.cpp.i
@@ -236,7 +236,7 @@ MuseumLayout.i: MuseumLayout.cpp.i
 
 # target to preprocess a source file
 MuseumLayout.cpp.i:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.i
 .PHONY : MuseumLayout.cpp.i
 
 MuseumLayout.s: MuseumLayout.cpp.s
@@ -244,15 +244,39 @@ MuseumLayout.s: MuseumLayout.cpp.s
 
 # target to generate assembly for a file
 MuseumLayout.cpp.s:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/MuseumLayout.cpp.s
 .PHONY : MuseumLayout.cpp.s
+
+Skybox.obj: Skybox.cpp.obj
+.PHONY : Skybox.obj
+
+# target to build an object file
+Skybox.cpp.obj:
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.obj
+.PHONY : Skybox.cpp.obj
+
+Skybox.i: Skybox.cpp.i
+.PHONY : Skybox.i
+
+# target to preprocess a source file
+Skybox.cpp.i:
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.i
+.PHONY : Skybox.cpp.i
+
+Skybox.s: Skybox.cpp.s
+.PHONY : Skybox.s
+
+# target to generate assembly for a file
+Skybox.cpp.s:
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/Skybox.cpp.s
+.PHONY : Skybox.cpp.s
 
 main.obj: main.cpp.obj
 .PHONY : main.obj
 
 # target to build an object file
 main.cpp.obj:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.obj
 .PHONY : main.cpp.obj
 
 main.i: main.cpp.i
@@ -260,7 +284,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.i
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -268,7 +292,7 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.s
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f TPProjet\CMakeFiles\TPProjet_musee.dir\build.make TPProjet/CMakeFiles/TPProjet_musee.dir/main.cpp.s
 .PHONY : main.cpp.s
 
 # Help Target
@@ -293,6 +317,9 @@ help:
 	@echo ... MuseumLayout.obj
 	@echo ... MuseumLayout.i
 	@echo ... MuseumLayout.s
+	@echo ... Skybox.obj
+	@echo ... Skybox.i
+	@echo ... Skybox.s
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
@@ -307,7 +334,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -P "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles\VerifyGlobs.cmake"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -P C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles\VerifyGlobs.cmake
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

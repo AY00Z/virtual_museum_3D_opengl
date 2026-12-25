@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/glimac/third-party/glm/glm
+# Install script for directory: C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glm/glm
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -40,6 +40,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/glimac/third-party/glm/glm/install_local_manifest.txt"
+  file(WRITE "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/glimac/third-party/glm/glm/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

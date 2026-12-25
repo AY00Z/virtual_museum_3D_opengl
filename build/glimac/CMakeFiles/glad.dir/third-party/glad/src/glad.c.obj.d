@@ -1,5 +1,5 @@
 glimac/CMakeFiles/glad.dir/third-party/glad/src/glad.c.obj: \
- C:\Users\aya20\Desktop\Master\ Gystave\ Eiffel\M2\ cours\SyntheseImage3D\Projet\Projet_SynthImage\glimac\third-party\glad\src\glad.c \
+ C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\glimac\third-party\glad\src\glad.c \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/_mingw.h \
@@ -21,8 +21,8 @@ glimac/CMakeFiles/glad.dir/third-party/glad/src/glad.c.obj: \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/malloc.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/string.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/THIRD-~1/glad/include/glad/glad.h \
- C:/Users/aya20/Desktop/MASTER~1/M2COUR~1/SYNTHE~1/Projet/PROJET~1/glimac/THIRD-~1/glad/include/KHR/khrplatform.h \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glad/include/glad/glad.h \
+ C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/glimac/third-party/glad/include/KHR/khrplatform.h \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/stdint.h \
  C:/Program\ Files/mingw64/x86_64-w64-mingw32/include/stdint.h \
  C:/Program\ Files/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/stddef.h \

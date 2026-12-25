@@ -1,9 +1,9 @@
 
-if (NOT EXISTS "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/glimac/third-party/glfw/install_manifest.txt")
-    message(FATAL_ERROR "Cannot find install manifest: \"C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/glimac/third-party/glfw/install_manifest.txt\"")
+if (NOT EXISTS "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/glimac/third-party/glfw/install_manifest.txt")
+    message(FATAL_ERROR "Cannot find install manifest: \"C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/glimac/third-party/glfw/install_manifest.txt\"")
 endif()
 
-file(READ "C:/Users/aya20/Desktop/Master Gystave Eiffel/M2 cours/SyntheseImage3D/Projet/Projet_SynthImage/build/glimac/third-party/glfw/install_manifest.txt" files)
+file(READ "C:/Users/aya20/Desktop/EMBS/virtual_museum_3D_opengl/build/glimac/third-party/glfw/install_manifest.txt" files)
 string(REGEX REPLACE "\n" ";" files "${files}")
 
 foreach (file ${files})

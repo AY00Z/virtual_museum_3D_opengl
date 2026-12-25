@@ -56,10 +56,10 @@ RM = C:\Users\aya20\miniconda3\Library\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage"
+CMAKE_SOURCE_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build"
+CMAKE_BINARY_DIR = C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -131,14 +131,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\glimac\third-party\glm\glm\\CMakeFiles\progress.marks"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles" 0
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -E cmake_progress_start C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\glimac\third-party\glm\glm\\CMakeFiles\progress.marks
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/all
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/clean
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/clean
 .PHONY : clean
 
 # The main clean target
@@ -147,18 +147,18 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/preinstall
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/preinstall
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glimac/third-party/glm/glm/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -P "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles\VerifyGlobs.cmake"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -P C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles\VerifyGlobs.cmake
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
 .PHONY : depend
 
 # Help Target
@@ -184,7 +184,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -P "C:\Users\aya20\Desktop\Master Gystave Eiffel\M2 cours\SyntheseImage3D\Projet\Projet_SynthImage\build\CMakeFiles\VerifyGlobs.cmake"
-	cd /d C:\Users\aya20\Desktop\MASTER~1\M2COUR~1\SYNTHE~1\Projet\PROJET~1\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -P C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build\CMakeFiles\VerifyGlobs.cmake
+	cd /d C:\Users\aya20\Desktop\EMBS\virtual_museum_3D_opengl\build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
 .PHONY : cmake_check_build_system
 
