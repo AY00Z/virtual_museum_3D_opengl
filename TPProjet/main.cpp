@@ -8,6 +8,8 @@
 #include "Mesh.hpp"
 #include "MuseumLayout.hpp"
 #include "Camera.hpp"
+#include "Skybox.hpp"
+
 
 using namespace glimac;
 
@@ -56,6 +58,9 @@ int main(int /*argc*/, char **argv)
 
     glfwMakeContextCurrent(window);
 
+    // Évite la surcharge la machine
+    glfwSwapInterval(1);
+
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
         return -1;
@@ -76,7 +81,10 @@ int main(int /*argc*/, char **argv)
         FilePath applicationPath(argv[0]);
         Program program = loadProgram(applicationPath.dirPath() + "TPProjet/shaders/basic3D.vs.glsl",
                                       applicationPath.dirPath() + "TPProjet/shaders/basic3D.fs.glsl");
-        program.use();
+        
+        // Le ciel
+        Skybox skybox(applicationPath.dirPath() + "TPProjet/shaders/skybox.vs.glsl",
+                      applicationPath.dirPath() + "TPProjet/shaders/skybox.fs.glsl");
 
         // Récupère l'emplacement de l'uniform dans le programme (une seule fois)
         GLint uMVPMatrixLocation = glGetUniformLocation(program.getGLId(), "uMVPMatrix");
@@ -96,6 +104,8 @@ int main(int /*argc*/, char **argv)
 
         // Capture la souris : curseur invisible et bloqué dans la fenêtre
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+          if (glfwRawMouseMotionSupported())
+            glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
 
         // Position précédente de la souris et heure de la frame précédente
         double lastMouseX, lastMouseY;
@@ -104,6 +114,9 @@ int main(int /*argc*/, char **argv)
 
         // Active le test de profondeur : les surfaces proches cachent les lointaines
         glEnable(GL_DEPTH_TEST);
+
+       
+
 
         /*********************************
          * APPLICATION LOOP
@@ -157,7 +170,7 @@ int main(int /*argc*/, char **argv)
             glfwGetFramebufferSize(window, &fbWidth, &fbHeight);
             glViewport(0, 0, fbWidth, fbHeight);
 
-            glClearColor(0.55f, 0.75f, 0.95f, 1.f); // bleu ciel provisoire
+            glClearColor(0.f, 0.f, 0.f, 1.f); // le fond sera entièrement recouvert par le ciel
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
             /* --- Matrices --- */
@@ -172,6 +185,9 @@ int main(int /*argc*/, char **argv)
             glm::mat4 projection = glm::perspective(glm::radians(60.f), aspect, 0.1f, 200.f);
 
             glm::mat4 mvp = projection * view * model;
+            skybox.draw(view, projection);
+
+            program.use(); 
             glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(mvp));
 
             museum.draw();
