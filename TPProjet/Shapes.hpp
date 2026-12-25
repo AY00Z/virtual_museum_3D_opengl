@@ -1,0 +1,13 @@
+#pragma once
+
+#include <cstdint>
+#include <vector>
+#include "Vertex3D.hpp"
+
+
+namespace Shapes
+{
+
+    void buildSphere(float radius, int discLat, int discLong,
+                     std::vector<Vertex3D> &vertices, std::vector<uint32_t> &indices);
+}
