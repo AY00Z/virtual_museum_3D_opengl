@@ -10,15 +10,15 @@
 #include "Camera.hpp"
 #include "Skybox.hpp"
 #include "Shapes.hpp"
-
+#include "Texture.hpp"
 
 using namespace glimac;
 
 int window_width = 800;
 int window_height = 800;
 
-bool wireframe = false;   
-bool light1Enabled = true; // lampe fixe de la salle 1 allumée ou non par touche L 
+bool wireframe = false;    // mode fil de fer activé ou non
+bool light1Enabled = true; // lampe fixe de la salle 1 allumée ou non par touche L
 
 static void key_callback(GLFWwindow *window, int key, int /*scancode*/, int action, int /*mods*/)
 {
@@ -32,7 +32,7 @@ static void key_callback(GLFWwindow *window, int key, int /*scancode*/, int acti
         wireframe = !wireframe;
         glPolygonMode(GL_FRONT_AND_BACK, wireframe ? GL_LINE : GL_FILL);
     }
-        // L : allume / éteint la lampe fixe de la salle 1
+    // L : allume / éteint la lampe fixe de la salle 1
     if (key == GLFW_KEY_L && action == GLFW_PRESS)
     {
         light1Enabled = !light1Enabled;
@@ -79,7 +79,7 @@ int main(int /*argc*/, char **argv)
     glfwSetCursorPosCallback(window, &cursor_position_callback);
     glfwSetWindowSizeCallback(window, &size_callback);
 
-    /* Bloc { } : les objets OpenGL (Program, Mesh) sont détruits ici,
+    /* Bloc { } : les objets OpenGL (Program, Mesh, Texture) sont détruits ici,
        AVANT glfwTerminate(), tant que le contexte OpenGL existe encore */
     {
         /*********************************
@@ -88,7 +88,7 @@ int main(int /*argc*/, char **argv)
         FilePath applicationPath(argv[0]);
         Program program = loadProgram(applicationPath.dirPath() + "TPProjet/shaders/museum.vs.glsl",
                                       applicationPath.dirPath() + "TPProjet/shaders/museum.fs.glsl");
-        
+
         // Le ciel
         Skybox skybox(applicationPath.dirPath() + "TPProjet/shaders/skybox.vs.glsl",
                       applicationPath.dirPath() + "TPProjet/shaders/skybox.fs.glsl");
@@ -102,13 +102,31 @@ int main(int /*argc*/, char **argv)
         GLint uLightColorsLocation = glGetUniformLocation(program.getGLId(), "uLightColors");
         GLint uIsLightBulbLocation = glGetUniformLocation(program.getGLId(), "uIsLightBulb");
         GLint uBulbColorLocation = glGetUniformLocation(program.getGLId(), "uBulbColor");
+        GLint uTextureLocation = glGetUniformLocation(program.getGLId(), "uTexture");
+        GLint uUseTextureLocation = glGetUniformLocation(program.getGLId(), "uUseTexture");
+        GLint uTextureScaleLocation = glGetUniformLocation(program.getGLId(), "uTextureScale");
 
-        // Construit le sol et les murs du musée dans un seul Mesh
-        std::vector<Vertex3D> vertices;
-        std::vector<uint32_t> indices;
-        MuseumLayout::buildGeometry(vertices, indices);
-        Mesh museum(vertices, indices);
-        
+        // Les sols et les murs sont deux Mesh séparés : on peut ainsi texturer le sol seul
+        std::vector<Vertex3D> floorVertices;
+        std::vector<uint32_t> floorIndices;
+        MuseumLayout::buildFloors(floorVertices, floorIndices);
+        Mesh floors(floorVertices, floorIndices);
+
+        std::vector<Vertex3D> wallVertices;
+        std::vector<uint32_t> wallIndices;
+        MuseumLayout::buildWalls(wallVertices, wallIndices);
+        Mesh walls(wallVertices, wallIndices);
+
+        // Un tableau : "La Nuit étoilée" (Van Gogh, 1889), largeur / hauteur = 1.25
+        std::vector<Vertex3D> paintingVertices;
+        std::vector<uint32_t> paintingIndices;
+        Shapes::buildRectangle(3.f, 2.38f, paintingVertices, paintingIndices);
+        Mesh painting(paintingVertices, paintingIndices);
+
+        // Textures (images rangées dans assets/textures/)
+        Texture parquetTexture(applicationPath.dirPath() + "assets/textures/parquet_bleu.png");
+        Texture paintingTexture(applicationPath.dirPath() + "assets/textures/StarryNights.jpg");
+
         // Petite sphère pour montrer où sont les lampes (sphère de glimac, rayon 15 cm)
         std::vector<Vertex3D> sphereVertices;
         std::vector<uint32_t> sphereIndices;
@@ -134,7 +152,7 @@ int main(int /*argc*/, char **argv)
 
         // Capture la souris : curseur invisible et bloqué dans la fenêtre
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-          if (glfwRawMouseMotionSupported())
+        if (glfwRawMouseMotionSupported())
             glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
 
         // Position précédente de la souris et heure de la frame précédente
@@ -145,8 +163,9 @@ int main(int /*argc*/, char **argv)
         // Active le test de profondeur : les surfaces proches cachent les lointaines
         glEnable(GL_DEPTH_TEST);
 
-       
-
+        // Le shader lira sa texture sur l'unité de texture n°0
+        program.use();
+        glUniform1i(uTextureLocation, 0);
 
         /*********************************
          * APPLICATION LOOP
@@ -214,10 +233,10 @@ int main(int /*argc*/, char **argv)
             float aspect = (fbHeight > 0) ? static_cast<float>(fbWidth) / fbHeight : 1.f;
             glm::mat4 projection = glm::perspective(glm::radians(60.f), aspect, 0.1f, 200.f);
 
-            
+            /* --- 1. Le ciel, en premier (il est "derrière" tout) --- */
             skybox.draw(view, projection);
 
-                        /* --- 2. Le musée --- */
+            /* --- 2. Le musée --- */
             program.use(); // on revient au shader du musée (le ciel a activé le sien)
 
             // Position actuelle de la lampe mobile : un cercle parcouru au cours du temps
@@ -231,14 +250,41 @@ int main(int /*argc*/, char **argv)
             glUniform3fv(uLightColorsLocation, 2, glm::value_ptr(lightColors[0]));
             glUniform3fv(uCameraPositionLocation, 1, glm::value_ptr(camera.getPosition()));
 
-            // Le musée : matrice Model identité, donc normales inchangées
-            glm::mat4 mvp = projection * view * model;
-            glm::mat3 normalMatrix = glm::transpose(glm::inverse(glm::mat3(model)));
-            glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(mvp));
-            glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(model));
-            glUniformMatrix3fv(uNormalMatrixLocation, 1, GL_FALSE, glm::value_ptr(normalMatrix));
+            // Envoie au shader les 3 matrices d'un objet, à partir de sa matrice Model.
+            // (une "lambda" : une petite fonction définie sur place, qui réutilise projection et view)
+            auto setMatrices = [&](const glm::mat4 &objectModel) {
+                glm::mat4 objectMVP = projection * view * objectModel;
+                glm::mat3 normalMatrix = glm::transpose(glm::inverse(glm::mat3(objectModel)));
+                glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectMVP));
+                glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectModel));
+                glUniformMatrix3fv(uNormalMatrixLocation, 1, GL_FALSE, glm::value_ptr(normalMatrix));
+            };
+
             glUniform1i(uIsLightBulbLocation, GL_FALSE);
-            museum.draw();
+
+            // Les murs : pas de texture (couleur unie)
+            setMatrices(model);
+            glUniform1i(uUseTextureLocation, GL_FALSE);
+            walls.draw();
+
+            // Le sol : texture de parquet. L'image représente 2 m x 2 m,
+            // et les coordonnées de texture du sol sont en mètres -> on divise par 2
+            setMatrices(model);
+            glUniform1i(uUseTextureLocation, GL_TRUE);
+            glUniform1f(uTextureScaleLocation, 0.5f);
+            parquetTexture.bind(0);
+            floors.draw();
+
+            // Le tableau, sur le mur du fond de la salle 1 (x = -21) :
+            // le rectangle est tourné vers +Z, on le fait pivoter de 90° pour qu'il regarde vers +X,
+            // puis on le place juste devant le mur (1 cm) pour éviter qu'il se confonde avec lui
+            glm::mat4 paintingModel = glm::translate(glm::mat4(1.f), glm::vec3(-20.99f, 2.2f, 0.f));
+            paintingModel = glm::rotate(paintingModel, glm::radians(90.f), glm::vec3(0.f, 1.f, 0.f));
+            setMatrices(paintingModel);
+            glUniform1f(uTextureScaleLocation, 1.f);
+            paintingTexture.bind(0);
+            painting.draw();
+            glUniform1i(uUseTextureLocation, GL_FALSE);
 
             /* --- 3. Les lampes, dessinées comme de petites sphères lumineuses --- */
             glUniform1i(uIsLightBulbLocation, GL_TRUE);
@@ -248,14 +294,12 @@ int main(int /*argc*/, char **argv)
                     continue; // lampe éteinte : on ne la dessine pas
 
                 // Model : on place la sphère à la position de la lampe
-                glm::mat4 bulbModel = glm::translate(glm::mat4(1.f), lightPositions[i]);
-                glm::mat4 bulbMVP = projection * view * bulbModel;
-                glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(bulbMVP));
-                glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(bulbModel));
+                setMatrices(glm::translate(glm::mat4(1.f), lightPositions[i]));
                 // Couleur affichée : celle de la lampe, ramenée à une couleur visible (max 1)
                 glUniform3fv(uBulbColorLocation, 1, glm::value_ptr(glm::min(lightColors[i], glm::vec3(1.f))));
                 lightBulb.draw();
             }
+
             glfwSwapBuffers(window);
             glfwPollEvents();
         }
