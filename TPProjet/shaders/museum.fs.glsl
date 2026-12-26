@@ -53,11 +53,14 @@ vec3 phongRoom1(vec3 albedo, vec3 N) {
     return color;
 }
 
-// Salle 2 : 
+// Salle 2 : flat painting
 
-vec3 provisionalRoom2(vec3 albedo, vec3 N) {
-    vec3 lightDirection = normalize(vec3(-0.3, 1.0, 0.5));
-    return albedo * (0.3 + 0.7 * max(dot(N, lightDirection), 0.0));
+vec3 flatRoom2(vec3 albedo, vec3 N) {
+    if (N.y > 0.5)
+        return albedo * 0.75;  
+    if (abs(N.x) > 0.5)
+        return albedo * 1.0;   
+    return albedo * 0.8;       
 }
 
 void main() {
@@ -73,5 +76,5 @@ void main() {
     if (vWorldPosition.x < BOUNDARY_X)
         fFragColor = phongRoom1(albedo, N);
     else
-        fFragColor = provisionalRoom2(albedo, N);
+        fFragColor = flatRoom2(albedo, N); // MODIFIÉ
 }
