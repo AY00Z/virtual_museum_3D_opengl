@@ -1,115 +1,79 @@
-# 🏛️ Virtual Museum — Real-Time 3D Engine in C++ / OpenGL
+# Musée virtuel – Deux salles, deux ambiances
 
-A real-time 3D application written from scratch in **modern C++** and **OpenGL 3.3 (core profile, shader-based)**.
-Explore a two-room virtual museum in first-person view, each room with its own lighting model and visual identity.
+Application 3D temps réel en C++ / OpenGL 3.3 : visite à la première personne d'un musée de deux salles
+reliées par un passage, chacune avec son propre modèle d'éclairage.
 
-> 🚧 **Work in progress** — the engine foundations are done; lighting, textures and artworks are under active development.
+Auteure : Aya Boussaid
 
----
+## Compilation
 
-## ✨ Highlights
+Le projet utilise le framework des TD (glimac, GLFW, glad, glm), inclus dans le dépôt.
 
-- **Custom rendering pipeline** built directly on OpenGL: VBO / IBO / VAO management, GLSL shaders, MVP matrices, depth testing
-- **First-person camera** with mouse look, smooth frame-rate–independent movement (delta time) and fixed eye height
-- **Collision system** that keeps the visitor inside the museum, with natural sliding along walls
-- **Procedural level geometry** generated from a single, data-driven floor plan
-- **Clean resource management** using RAII: every GPU buffer is released automatically, no memory leaks
-- **Cross-platform** build with CMake (Linux / GCC and Windows / MinGW)
-
----
-
-## 🛠️ Tech Stack
-
-| | |
-|---|---|
-| **Language** | C++17 |
-| **Graphics API** | OpenGL 3.3 core, GLSL 330 |
-| **Windowing & input** | GLFW |
-| **OpenGL loader** | glad |
-| **Math** | GLM |
-| **Build system** | CMake |
-
----
-
-## 🎮 Controls
-
-| Key | Action |
-|---|---|
-| **W A S D** (QWERTY) / **Z Q S D** (AZERTY) / **Arrow keys** | Move |
-| **Mouse** | Look around |
-| **F1** | Toggle wireframe mode |
-| **Esc** | Quit |
-
-Movement keys are mapped by **physical position**, so they work out of the box on both QWERTY and AZERTY keyboards.
-
----
-
-## 🚀 Build & Run
-
-### Linux
+**Linux** (depuis la racine du dépôt) :
 
 ```bash
-# Dependencies (Debian / Ubuntu)
-sudo apt install build-essential cmake libgl-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev
-
-# Build
-mkdir build && cd build
+mkdir build
+cd build
 cmake ..
 make
-
-# Run (from the repository root)
-cd ..
-./bin/TPProjet_musee
 ```
 
-### Windows (MinGW + VS Code)
+**Windows** (VS Code + extension CMake Tools) : `Ctrl + Shift + P` → **CMake: Configure**, puis `F7`.
 
-1. Open the folder in VS Code with the **CMake Tools** extension.
-2. `Ctrl + Shift + P` → **CMake: Configure**, then `F7` to build.
-3. Run `.\bin\TPProjet_musee.exe`.
+## Lancement
 
-All third-party libraries (GLFW, glad, GLM) are bundled in the repository — no extra installation needed.
+Depuis la racine du dépôt :
 
----
-
-## 🧱 Architecture
-
-```
-TPProjet/
-├── main.cpp            # Window, main loop, input handling
-├── Vertex3D.hpp        # Vertex layout: position, normal, UV
-├── Mesh.hpp/.cpp       # GPU mesh (VBO + IBO + VAO), RAII-managed
-├── MuseumLayout.hpp/.cpp  # Floor plan, geometry generation, walkable-area collisions
-├── Camera.hpp/.cpp     # First-person camera (yaw / pitch), view matrix
-└── shaders/            # GLSL vertex & fragment shaders
+```bash
+./bin/TPProjet_musee          # Linux
+.\bin\TPProjet_musee.exe      # Windows
 ```
 
-**Design choices**
+## Touches
 
-- **`Mesh`** owns its OpenGL buffers and is non-copyable, which prevents double-free bugs and guarantees cleanup.
-- **`MuseumLayout`** is the single source of truth for the museum dimensions: walls, floors and collisions are all derived from the same constants.
-- **Collisions** test the X and Z axes separately, so the player slides along walls instead of stopping dead.
+| Touche | Action |
+|---|---|
+| Z Q S D (AZERTY) / W A S D (QWERTY) / flèches | Se déplacer |
+| Souris | Regarder autour de soi |
+| L | Allumer / éteindre la lampe fixe centrale de la salle 1 |
+| F1 | Activer / désactiver le mode fil de fer |
+| Échap | Quitter |
 
-**World coordinates:** Y-up, 1 unit = 1 meter. Each room is 20 m × 24 m, joined by a 2 m × 4 m corridor.
+## État actuel
 
----
+**Fait :**
+- Deux salles (20 m × 24 m) et un passage (2 m × 4 m) conformes au plan, sans plafond
+- Navigation FPS à hauteur fixe, collisions avec les murs
+- Skybox (ciel calculé par un shader : dégradé et soleil)
+- Salle 1 : éclairage de Phong avec 5 lampes ponctuelles, dont une mobile
+- Salle 1 : textures (parquet au sol, tableau au mur)
+- Salle 2 : éclairage différent (flat painting)
+- Changement de modèle d'éclairage au milieu du passage (x = 0) ; les lumières d'une salle n'éclairent pas l'autre
+- Œuvres : deux statues sur socle dans chaque salle
 
-## 🗺️ Roadmap
+**À faire :**
+- Objet animé dans la salle 1 et touche pour mettre l'animation en pause
+- Miroir et/ou surface transparente dans la salle 2
 
-- [x] 3D museum geometry (two rooms + corridor, open sky)
-- [x] First-person camera with smooth movement
-- [x] Wall collisions with sliding
-- [x] Wireframe debug mode
-- [ ] Skybox
-- [ ] Room 1 — Phong lighting with multiple lights (including a moving light), textured and animated artworks
-- [ ] Room 2 — distinct stylized lighting model, mirror / transparent surfaces
-- [ ] Seamless lighting-model switch when walking between rooms
-- [ ] 3D model loading (`.obj`) for the artworks
+## Organisation du code (dossier `TPProjet/`)
 
----
+| Fichier | Rôle |
+|---|---|
+| `main.cpp` | Fenêtre, boucle principale, clavier, souris, dessin de la scène |
+| `Mesh` | Maillage sur la carte graphique (VBO, IBO, VAO), libéré automatiquement |
+| `Camera` | Caméra FPS |
+| `MuseumLayout` | Dimensions du musée, sols, murs et collisions |
+| `Skybox` | Le ciel |
+| `Texture` | Chargement des images en textures |
+| `Shapes` | Formes de base (sphère, rectangle, boîte) et chargement des modèles `.obj` |
+| `shaders/` | Shaders GLSL : `museum` (salles), `skybox` (ciel) |
 
-## 👩‍💻 Author
+## Crédits
 
-**Aya Boussaid** — [@AY00Z](https://github.com/AY00Z)
-
-Feel free to reach out or open an issue!
+- **Tableau** : *La Nuit étoilée*, Vincent van Gogh (1889), domaine public.
+  Image : Wikimedia Commons (Google Art Project),
+  https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg
+- **Statues** (Hermes, Athena, Nymph, Plato) : scans du projet Three D Scans (Oliver Laric, http://threedscans.com),
+  sans droits d'auteur. Versions allégées issues de https://github.com/keijiro/ThreeDScans,
+  converties au format OBJ avec Assimp.
+- **Texture du parquet** (`parquet_bleu.png`) : création originale générée pour ce projet.
