@@ -36,6 +36,7 @@ Depuis la racine du dépôt :
 | Z Q S D (AZERTY) / W A S D (QWERTY) / flèches | Se déplacer |
 | Souris | Regarder autour de soi |
 | L | Allumer / éteindre la lampe fixe centrale de la salle 1 |
+| P | Mettre en pause / relancer l'animation de la salle 1 (objet animé et lampe mobile) |
 | F1 | Activer / désactiver le mode fil de fer |
 | Échap | Quitter |
 
@@ -47,19 +48,20 @@ Depuis la racine du dépôt :
 - Skybox (ciel calculé par un shader : dégradé et soleil)
 - Salle 1 : éclairage de Phong avec 5 lampes ponctuelles, dont une mobile
 - Salle 1 : textures (parquet au sol, tableau au mur)
+- Salle 1 : objet animé (sculpture « système planétaire ») avec touche de pause
 - Salle 2 : éclairage différent (flat painting)
+- Salle 2 : miroir (stencil buffer et matrice de réflexion)
 - Changement de modèle d'éclairage au milieu du passage (x = 0) ; les lumières d'une salle n'éclairent pas l'autre
 - Œuvres : deux statues sur socle dans chaque salle
 
 **À faire :**
-- Objet animé dans la salle 1 et touche pour mettre l'animation en pause
-- Miroir et/ou surface transparente dans la salle 2
+- Surface transparente dans la salle 2
 
 ## Organisation du code (dossier `TPProjet/`)
 
 | Fichier | Rôle |
 |---|---|
-| `main.cpp` | Fenêtre, boucle principale, clavier, souris, dessin de la scène |
+| `main.cpp` | Fenêtre, boucle principale, clavier, souris, dessin de la scène et du miroir |
 | `Mesh` | Maillage sur la carte graphique (VBO, IBO, VAO), libéré automatiquement |
 | `Camera` | Caméra FPS |
 | `MuseumLayout` | Dimensions du musée, sols, murs et collisions |
