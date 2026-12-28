@@ -19,8 +19,9 @@ using namespace glimac;
 int window_width = 800;
 int window_height = 800;
 
-bool wireframe = false;    // mode fil de fer activé ou non
-bool light1Enabled = true; // lampe fixe de la salle 1 allumée ou non (touche L)
+bool wireframe = false;       // mode fil de fer activé ou non
+bool light1Enabled = true;    // lampe fixe de la salle 1 allumée ou non (touche L)
+bool animationPaused = false; // animation de la salle 1 en pause ou non (touche P)
 
 static void key_callback(GLFWwindow *window, int key, int /*scancode*/, int action, int /*mods*/)
 {
@@ -38,6 +39,11 @@ static void key_callback(GLFWwindow *window, int key, int /*scancode*/, int acti
     if (key == GLFW_KEY_L && action == GLFW_PRESS)
     {
         light1Enabled = !light1Enabled;
+    }
+    // P : met en pause / relance l'animation de la salle 1 (objet animé + lampe mobile)
+    if (key == GLFW_KEY_P && action == GLFW_PRESS)
+    {
+        animationPaused = !animationPaused;
     }
 }
 
@@ -155,6 +161,12 @@ int main(int /*argc*/, char **argv)
         Shapes::buildSphere(0.15f, 16, 16, sphereVertices, sphereIndices);
         Mesh lightBulb(sphereVertices, sphereIndices);
 
+        // Sphère de rayon 1, pour l'objet animé (sa taille réelle sera donnée par la matrice Model)
+        std::vector<Vertex3D> unitSphereVertices;
+        std::vector<uint32_t> unitSphereIndices;
+        Shapes::buildSphere(1.f, 32, 32, unitSphereVertices, unitSphereIndices);
+        Mesh unitSphere(unitSphereVertices, unitSphereIndices);
+
         /* --- Lumières de la salle 1 --- */
         // Lampe 1 : fixe, en hauteur, devant la statue d'Hermès, lumière chaude
         const glm::vec3 LIGHT1_POSITION(-11.5f, 4.f, -3.f);
@@ -190,6 +202,9 @@ int main(int /*argc*/, char **argv)
         glfwGetCursorPos(window, &lastMouseX, &lastMouseY);
         double lastTime = glfwGetTime();
 
+        // Horloge de l'animation : elle n'avance que si l'animation n'est pas en pause
+        float animationTime = 0.f;
+
         // Active le test de profondeur : les surfaces proches cachent les lointaines
         glEnable(GL_DEPTH_TEST);
 
@@ -206,6 +221,10 @@ int main(int /*argc*/, char **argv)
             double currentTime = glfwGetTime();
             float deltaTime = static_cast<float>(currentTime - lastTime);
             lastTime = currentTime;
+
+            // L'horloge de l'animation n'avance que si l'animation n'est pas en pause (touche P)
+            if (!animationPaused)
+                animationTime += deltaTime;
 
             /* --- Souris : tourner la tête --- */
             double mouseX, mouseY;
@@ -270,7 +289,7 @@ int main(int /*argc*/, char **argv)
             program.use(); // on revient au shader du musée (le ciel a activé le sien)
 
             // Position actuelle de la lampe mobile : un cercle parcouru au cours du temps
-            float t = static_cast<float>(glfwGetTime()) * LIGHT2_SPEED;
+            float t = animationTime * LIGHT2_SPEED; // s'arrête aussi quand l'animation est en pause
             glm::vec3 light2Position = LIGHT2_CENTER + LIGHT2_RADIUS * glm::vec3(glm::cos(t), 0.f, glm::sin(t));
 
             // Envoi des lumières au shader (une lampe éteinte = couleur noire)
@@ -355,6 +374,53 @@ int main(int /*argc*/, char **argv)
             // Salle 2 : la Nymphe et le buste de Platon, tournés vers le passage
             drawArtwork(*nymph, 14.f, -5.f, 0.9f, 1.6f, -90.f, BRONZE);
             drawArtwork(*plato, 14.f, 5.f, 1.1f, 1.6f, -90.f, MARBLE);
+
+            /* --- L'objet animé de la salle 1 : une sculpture "système planétaire" --- */
+            // Un socle, une sphère dorée qui flotte en montant et descendant et qui "respire",
+            // et 3 petites planètes qui tournent autour sur des orbites inclinées, à des vitesses différentes.
+            const glm::vec3 KINETIC_BASE(-18.f, 0.f, -8.f); // dans le coin nord-ouest de la salle 1
+
+            glm::mat4 kineticPedestalModel = glm::translate(glm::mat4(1.f), KINETIC_BASE);
+            kineticPedestalModel = glm::scale(kineticPedestalModel, glm::vec3(1.f, 0.9f, 1.f));
+            setMatrices(kineticPedestalModel);
+            glUniform3f(uAlbedoLocation, 0.40f, 0.40f, 0.43f);
+            pedestal.draw();
+
+            // Centre de la sculpture : il flotte au-dessus du socle en suivant une sinusoïde
+            glm::vec3 kineticCenter = KINETIC_BASE + glm::vec3(0.f, 1.7f + 0.25f * glm::sin(animationTime * 1.5f), 0.f);
+
+            // Sphère centrale : sa taille varie légèrement (elle "respire")
+            float coreRadius = 0.35f * (1.f + 0.1f * glm::sin(animationTime * 3.f));
+            glm::mat4 coreModel = glm::translate(glm::mat4(1.f), kineticCenter);
+            coreModel = glm::scale(coreModel, glm::vec3(coreRadius));
+            setMatrices(coreModel);
+            glUniform3f(uAlbedoLocation, 0.85f, 0.65f, 0.20f); // doré
+            unitSphere.draw();
+
+            // Les 3 planètes : chacune a son orbite (rayon, vitesse, inclinaison), sa taille et sa couleur
+            const float orbitRadius[3] = {0.8f, 1.1f, 1.4f};
+            const float orbitSpeed[3] = {1.6f, -1.0f, 0.7f}; // radians par seconde (négatif : sens inverse)
+            const float orbitTilt[3] = {20.f, -15.f, 35.f};  // inclinaison de l'orbite (degrés)
+            const float planetRadius[3] = {0.12f, 0.15f, 0.10f};
+            // Couleurs des planètes 
+            const glm::vec3 planetColor[3] = {glm::vec3(0.90f, 0.82f, 0.66f),  // beige clair (sable)
+                                              glm::vec3(0.66f, 0.47f, 0.30f),  // marron moyen (caramel)
+                                              glm::vec3(0.40f, 0.25f, 0.14f)}; // marron foncé (chocolat)
+            for (int i = 0; i < 3; ++i)
+            {
+                // Transformations hiérarchiques, à lire de bas en haut :
+                // la planète est agrandie, tourne sur elle-même, est écartée du centre,
+                // tourne autour du centre, son orbite est inclinée, puis le tout suit le centre qui flotte.
+                glm::mat4 planetModel = glm::translate(glm::mat4(1.f), kineticCenter);
+                planetModel = glm::rotate(planetModel, glm::radians(orbitTilt[i]), glm::vec3(1.f, 0.f, 0.f));
+                planetModel = glm::rotate(planetModel, animationTime * orbitSpeed[i], glm::vec3(0.f, 1.f, 0.f));
+                planetModel = glm::translate(planetModel, glm::vec3(orbitRadius[i], 0.f, 0.f));
+                planetModel = glm::rotate(planetModel, animationTime * 4.f, glm::vec3(0.f, 1.f, 0.f));
+                planetModel = glm::scale(planetModel, glm::vec3(planetRadius[i]));
+                setMatrices(planetModel);
+                glUniform3fv(uAlbedoLocation, 1, glm::value_ptr(planetColor[i]));
+                unitSphere.draw();
+            }
 
             /* --- 3. Les lampes, dessinées comme de petites sphères lumineuses --- */
             glUniform1i(uIsLightBulbLocation, GL_TRUE);
