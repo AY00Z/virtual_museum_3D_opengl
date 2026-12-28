@@ -19,8 +19,8 @@ using namespace glimac;
 int window_width = 800;
 int window_height = 800;
 
-bool wireframe = false;       // mode fil de fer activé ou non
-bool light1Enabled = true;    // lampe fixe de la salle 1 allumée ou non (touche L)
+bool wireframe = false;    // mode fil de fer activé ou non
+bool light1Enabled = true; // lampe fixe de la salle 1 allumée ou non (touche L)
 bool animationPaused = false; // animation de la salle 1 en pause ou non (touche P)
 
 static void key_callback(GLFWwindow *window, int key, int /*scancode*/, int action, int /*mods*/)
@@ -96,7 +96,7 @@ int main(int /*argc*/, char **argv)
         FilePath applicationPath(argv[0]);
         Program program = loadProgram(applicationPath.dirPath() + "TPProjet/shaders/museum.vs.glsl",
                                       applicationPath.dirPath() + "TPProjet/shaders/museum.fs.glsl");
-
+        
         // Le ciel
         Skybox skybox(applicationPath.dirPath() + "TPProjet/shaders/skybox.vs.glsl",
                       applicationPath.dirPath() + "TPProjet/shaders/skybox.fs.glsl");
@@ -114,6 +114,8 @@ int main(int /*argc*/, char **argv)
         GLint uUseTextureLocation = glGetUniformLocation(program.getGLId(), "uUseTexture");
         GLint uTextureScaleLocation = glGetUniformLocation(program.getGLId(), "uTextureScale");
         GLint uAlbedoLocation = glGetUniformLocation(program.getGLId(), "uAlbedo");
+        GLint uIsReflectionLocation = glGetUniformLocation(program.getGLId(), "uIsReflection");
+        GLint uMirrorXLocation = glGetUniformLocation(program.getGLId(), "uMirrorX");
 
         // Les sols et les murs sont deux Mesh séparés : on peut ainsi texturer le sol seul
         std::vector<Vertex3D> floorVertices;
@@ -135,7 +137,7 @@ int main(int /*argc*/, char **argv)
         // Textures (images rangées dans assets/textures/)
         Texture parquetTexture(applicationPath.dirPath() + "assets/textures/parquet_bleu.png");
         Texture paintingTexture(applicationPath.dirPath() + "assets/textures/StarryNights.jpg");
-
+        
         /* --- Les œuvres : 4 statues (scans 3D libres de droits, voir le README) et leurs socles --- */
         // Un socle : une boîte de 0.8 m x 1 m x 0.8 m (sa hauteur sera ajustée avec la matrice Model)
         std::vector<Vertex3D> boxVertices;
@@ -184,6 +186,16 @@ int main(int /*argc*/, char **argv)
         const glm::vec3 WALL_LIGHT_NORTH(-11.f, 4.f, -11.5f); // mur nord (z = -12)
         const glm::vec3 WALL_LIGHT_SOUTH(-11.f, 4.f, 11.5f);  // mur sud (z = 12)
 
+        /* --- Le miroir de la salle 2 : sur le mur du fond (x = 21), tourné vers le visiteur --- */
+        const float MIRROR_WIDTH = 8.f;
+        const float MIRROR_HEIGHT = 3.8f;
+        const float MIRROR_X = 20.9f; // 10 cm devant le mur
+        const glm::vec3 MIRROR_CENTER(MIRROR_X, 0.3f + MIRROR_HEIGHT / 2.f, 0.f);
+        std::vector<Vertex3D> mirrorVertices;
+        std::vector<uint32_t> mirrorIndices;
+        Shapes::buildRectangle(MIRROR_WIDTH, MIRROR_HEIGHT, mirrorVertices, mirrorIndices);
+        Mesh mirrorSurface(mirrorVertices, mirrorIndices);
+
         // Caméra : au centre de la salle 1, yeux à 1.70 m, regard vers le passage (yaw = 0 -> axe +X)
         Camera camera(glm::vec3(-11.f, 1.7f, 0.f), 0.f, 0.f);
 
@@ -222,7 +234,6 @@ int main(int /*argc*/, char **argv)
             float deltaTime = static_cast<float>(currentTime - lastTime);
             lastTime = currentTime;
 
-            // L'horloge de l'animation n'avance que si l'animation n'est pas en pause (touche P)
             if (!animationPaused)
                 animationTime += deltaTime;
 
@@ -269,7 +280,7 @@ int main(int /*argc*/, char **argv)
             glViewport(0, 0, fbWidth, fbHeight);
 
             glClearColor(0.f, 0.f, 0.f, 1.f); // le fond sera entièrement recouvert par le ciel
-            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
             /* --- Matrices --- */
             // Model : le musée est déjà construit à sa place dans le monde -> matrice identité
@@ -282,159 +293,229 @@ int main(int /*argc*/, char **argv)
             float aspect = (fbHeight > 0) ? static_cast<float>(fbWidth) / fbHeight : 1.f;
             glm::mat4 projection = glm::perspective(glm::radians(60.f), aspect, 0.1f, 200.f);
 
-            /* --- 1. Le ciel, en premier (il est "derrière" tout) --- */
-            skybox.draw(view, projection);
+            /* =====================================================================
+             * Dessin de toute la scène (ciel + musée), vue avec la matrice "sceneView".
+             * On l'appelle 2 fois : une fois normalement, une fois en reflet pour le miroir.
+             * sceneCameraPosition : position de l'œil (sert aux reflets spéculaires de Phong)
+             * ===================================================================== */
+            auto drawScene = [&](const glm::mat4 &sceneView, const glm::vec3 &sceneCameraPosition) {
+                /* --- 1. Le ciel, en premier (il est "derrière" tout) --- */
+                skybox.draw(sceneView, projection);
 
-            /* --- 2. Le musée --- */
-            program.use(); // on revient au shader du musée (le ciel a activé le sien)
+                /* --- 2. Le musée --- */
+                program.use(); // on revient au shader du musée (le ciel a activé le sien)
 
-            // Position actuelle de la lampe mobile : un cercle parcouru au cours du temps
-            float t = animationTime * LIGHT2_SPEED; // s'arrête aussi quand l'animation est en pause
-            glm::vec3 light2Position = LIGHT2_CENTER + LIGHT2_RADIUS * glm::vec3(glm::cos(t), 0.f, glm::sin(t));
+                // Position actuelle de la lampe mobile : un cercle parcouru au cours du temps
+                float t = animationTime * LIGHT2_SPEED; // s'arrête aussi quand l'animation est en pause
+                glm::vec3 light2Position = LIGHT2_CENTER + LIGHT2_RADIUS * glm::vec3(glm::cos(t), 0.f, glm::sin(t));
 
-            // Envoi des lumières au shader (une lampe éteinte = couleur noire)
-            const int NB_LIGHTS = 5; // doit être égal à NB_LIGHTS dans museum.fs.glsl
-            glm::vec3 lightPositions[NB_LIGHTS] = {LIGHT1_POSITION, light2Position,
-                                                   WALL_LIGHT_WEST, WALL_LIGHT_NORTH, WALL_LIGHT_SOUTH};
-            glm::vec3 lightColors[NB_LIGHTS] = {light1Enabled ? LIGHT1_COLOR : glm::vec3(0.f), LIGHT2_COLOR,
-                                                WALL_LIGHT_COLOR, WALL_LIGHT_COLOR, WALL_LIGHT_COLOR};
-            glUniform3fv(uLightPositionsLocation, NB_LIGHTS, glm::value_ptr(lightPositions[0]));
-            glUniform3fv(uLightColorsLocation, NB_LIGHTS, glm::value_ptr(lightColors[0]));
-            glUniform3fv(uCameraPositionLocation, 1, glm::value_ptr(camera.getPosition()));
+                // Envoi des lumières au shader (une lampe éteinte = couleur noire)
+                const int NB_LIGHTS = 5; // doit être égal à NB_LIGHTS dans museum.fs.glsl
+                glm::vec3 lightPositions[NB_LIGHTS] = {LIGHT1_POSITION, light2Position,
+                                                       WALL_LIGHT_WEST, WALL_LIGHT_NORTH, WALL_LIGHT_SOUTH};
+                glm::vec3 lightColors[NB_LIGHTS] = {light1Enabled ? LIGHT1_COLOR : glm::vec3(0.f), LIGHT2_COLOR,
+                                                    WALL_LIGHT_COLOR, WALL_LIGHT_COLOR, WALL_LIGHT_COLOR};
+                glUniform3fv(uLightPositionsLocation, NB_LIGHTS, glm::value_ptr(lightPositions[0]));
+                glUniform3fv(uLightColorsLocation, NB_LIGHTS, glm::value_ptr(lightColors[0]));
+                glUniform3fv(uCameraPositionLocation, 1, glm::value_ptr(sceneCameraPosition));
 
-            // Envoie au shader les 3 matrices d'un objet, à partir de sa matrice Model.
-            // (une "lambda" : une petite fonction définie sur place, qui réutilise projection et view)
-            auto setMatrices = [&](const glm::mat4 &objectModel) {
-                glm::mat4 objectMVP = projection * view * objectModel;
-                glm::mat3 normalMatrix = glm::transpose(glm::inverse(glm::mat3(objectModel)));
-                glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectMVP));
-                glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectModel));
-                glUniformMatrix3fv(uNormalMatrixLocation, 1, GL_FALSE, glm::value_ptr(normalMatrix));
-            };
+                // Envoie au shader les 3 matrices d'un objet, à partir de sa matrice Model.
+                // (une "lambda" : une petite fonction définie sur place, qui réutilise projection et sceneView)
+                auto setMatrices = [&](const glm::mat4 &objectModel) {
+                    glm::mat4 objectMVP = projection * sceneView * objectModel;
+                    glm::mat3 normalMatrix = glm::transpose(glm::inverse(glm::mat3(objectModel)));
+                    glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectMVP));
+                    glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(objectModel));
+                    glUniformMatrix3fv(uNormalMatrixLocation, 1, GL_FALSE, glm::value_ptr(normalMatrix));
+                };
 
-            glUniform1i(uIsLightBulbLocation, GL_FALSE);
+                glUniform1i(uIsLightBulbLocation, GL_FALSE);
 
-            // Les murs : pas de texture, couleur blanc cassé
-            setMatrices(model);
-            glUniform1i(uUseTextureLocation, GL_FALSE);
-            glUniform3f(uAlbedoLocation, 0.85f, 0.83f, 0.78f);
-            walls.draw();
+                // Les murs : pas de texture, couleur blanc cassé
+                setMatrices(model);
+                glUniform1i(uUseTextureLocation, GL_FALSE);
+                glUniform3f(uAlbedoLocation, 0.85f, 0.83f, 0.78f);
+                walls.draw();
 
-            // Le sol : texture de parquet. L'image représente 2 m x 2 m,
-            // et les coordonnées de texture du sol sont en mètres -> on divise par 2
-            setMatrices(model);
-            glUniform1i(uUseTextureLocation, GL_TRUE);
-            glUniform1f(uTextureScaleLocation, 0.5f);
-            parquetTexture.bind(0);
-            glUniform3f(uAlbedoLocation, 0.55f, 0.42f, 0.30f); // couleur du sol de la salle 2 (non texturé)
-            floors.draw();
+                // Le sol : texture de parquet. L'image représente 2 m x 2 m,
+                // et les coordonnées de texture du sol sont en mètres -> on divise par 2
+                setMatrices(model);
+                glUniform1i(uUseTextureLocation, GL_TRUE);
+                glUniform1f(uTextureScaleLocation, 0.5f);
+                parquetTexture.bind(0);
+                glUniform3f(uAlbedoLocation, 0.55f, 0.42f, 0.30f); // couleur du sol de la salle 2 (non texturé)
+                floors.draw();
 
-            // Le tableau, sur le mur du fond de la salle 1 (x = -21) :
-            // le rectangle est tourné vers +Z, on le fait pivoter de 90° pour qu'il regarde vers +X,
-            // puis on le place juste devant le mur (1 cm) pour éviter qu'il se confonde avec lui
-            glm::mat4 paintingModel = glm::translate(glm::mat4(1.f), glm::vec3(-20.99f, 2.2f, 0.f));
-            paintingModel = glm::rotate(paintingModel, glm::radians(90.f), glm::vec3(0.f, 1.f, 0.f));
-            setMatrices(paintingModel);
-            glUniform1f(uTextureScaleLocation, 1.f);
-            paintingTexture.bind(0);
-            painting.draw();
-            glUniform1i(uUseTextureLocation, GL_FALSE);
+                // Le tableau, sur le mur du fond de la salle 1 (x = -21) :
+                // le rectangle est tourné vers +Z, on le fait pivoter de 90° pour qu'il regarde vers +X,
+                // puis on le place juste devant le mur (1 cm) pour éviter qu'il se confonde avec lui
+                glm::mat4 paintingModel = glm::translate(glm::mat4(1.f), glm::vec3(-20.99f, 2.2f, 0.f));
+                paintingModel = glm::rotate(paintingModel, glm::radians(90.f), glm::vec3(0.f, 1.f, 0.f));
+                setMatrices(paintingModel);
+                glUniform1f(uTextureScaleLocation, 1.f);
+                paintingTexture.bind(0);
+                painting.draw();
+                glUniform1i(uUseTextureLocation, GL_FALSE);
 
-            /* --- Les œuvres --- */
-            // Dessine une statue sur son socle.
-            //  x, z            : position au sol
-            //  pedestalHeight  : hauteur du socle (en mètres)
-            //  scale           : agrandissement de la statue
-            //  angle           : rotation autour de l'axe vertical (en degrés), pour l'orienter vers le visiteur
-            auto drawArtwork = [&](const Mesh &statue, float x, float z, float pedestalHeight,
-                                   float scale, float angle, const glm::vec3 &color) {
-                // Le socle : la boîte fait 1 m de haut, on l'étire verticalement à la bonne hauteur
-                glm::mat4 pedestalModel = glm::translate(glm::mat4(1.f), glm::vec3(x, 0.f, z));
-                pedestalModel = glm::scale(pedestalModel, glm::vec3(1.f, pedestalHeight, 1.f));
-                setMatrices(pedestalModel);
-                glUniform3f(uAlbedoLocation, 0.40f, 0.40f, 0.43f); // socle gris
+                /* --- Les œuvres --- */
+                // Dessine une statue sur son socle.
+                //  x, z            : position au sol
+                //  pedestalHeight  : hauteur du socle (en mètres)
+                //  scale           : agrandissement de la statue
+                //  angle           : rotation autour de l'axe vertical (en degrés), pour l'orienter vers le visiteur
+                auto drawArtwork = [&](const Mesh &statue, float x, float z, float pedestalHeight,
+                                       float scale, float angle, const glm::vec3 &color) {
+                    // Le socle : la boîte fait 1 m de haut, on l'étire verticalement à la bonne hauteur
+                    glm::mat4 pedestalModel = glm::translate(glm::mat4(1.f), glm::vec3(x, 0.f, z));
+                    pedestalModel = glm::scale(pedestalModel, glm::vec3(1.f, pedestalHeight, 1.f));
+                    setMatrices(pedestalModel);
+                    glUniform3f(uAlbedoLocation, 0.40f, 0.40f, 0.43f); // socle gris
+                    pedestal.draw();
+
+                    // La statue : posée sur le dessus du socle, tournée puis agrandie
+                    glm::mat4 statueModel = glm::translate(glm::mat4(1.f), glm::vec3(x, pedestalHeight, z));
+                    statueModel = glm::rotate(statueModel, glm::radians(angle), glm::vec3(0.f, 1.f, 0.f));
+                    statueModel = glm::scale(statueModel, glm::vec3(scale));
+                    setMatrices(statueModel);
+                    glUniform3fv(uAlbedoLocation, 1, glm::value_ptr(color));
+                    statue.draw();
+                };
+
+                const glm::vec3 MARBLE(0.92f, 0.90f, 0.86f); // marbre blanc
+                const glm::vec3 BRONZE(0.55f, 0.38f, 0.22f); // bronze
+
+                // Salle 1 : Hermès et Athéna, de part et d'autre de la salle, tournés vers le passage
+                drawArtwork(*hermes, -14.f, -5.f, 0.9f, 1.15f, 90.f, MARBLE);
+                drawArtwork(*athena, -14.f, 5.f, 0.9f, 1.2f, 90.f, MARBLE);
+
+                // Salle 2 : la Nymphe et le buste de Platon, tournés vers le passage
+                drawArtwork(*nymph, 14.f, -5.f, 0.9f, 1.6f, -90.f, BRONZE);
+                drawArtwork(*plato, 14.f, 5.f, 1.1f, 1.6f, -90.f, MARBLE);
+
+                /* --- L'objet animé de la salle 1 : une sculpture "système planétaire" --- */
+                // Un socle, une sphère dorée qui flotte en montant et descendant et qui "respire",
+                // et 3 petites planètes qui tournent autour sur des orbites inclinées, à des vitesses différentes.
+                const glm::vec3 KINETIC_BASE(-18.f, 0.f, -8.f); // dans le coin nord-ouest de la salle 1
+
+                glm::mat4 kineticPedestalModel = glm::translate(glm::mat4(1.f), KINETIC_BASE);
+                kineticPedestalModel = glm::scale(kineticPedestalModel, glm::vec3(1.f, 0.9f, 1.f));
+                setMatrices(kineticPedestalModel);
+                glUniform3f(uAlbedoLocation, 0.40f, 0.40f, 0.43f);
                 pedestal.draw();
 
-                // La statue : posée sur le dessus du socle, tournée puis agrandie
-                glm::mat4 statueModel = glm::translate(glm::mat4(1.f), glm::vec3(x, pedestalHeight, z));
-                statueModel = glm::rotate(statueModel, glm::radians(angle), glm::vec3(0.f, 1.f, 0.f));
-                statueModel = glm::scale(statueModel, glm::vec3(scale));
-                setMatrices(statueModel);
-                glUniform3fv(uAlbedoLocation, 1, glm::value_ptr(color));
-                statue.draw();
+                // Centre de la sculpture : il flotte au-dessus du socle en suivant une sinusoïde
+                glm::vec3 kineticCenter = KINETIC_BASE + glm::vec3(0.f, 1.7f + 0.25f * glm::sin(animationTime * 1.5f), 0.f);
+
+                // Sphère centrale : sa taille varie légèrement (elle "respire")
+                float coreRadius = 0.35f * (1.f + 0.1f * glm::sin(animationTime * 3.f));
+                glm::mat4 coreModel = glm::translate(glm::mat4(1.f), kineticCenter);
+                coreModel = glm::scale(coreModel, glm::vec3(coreRadius));
+                setMatrices(coreModel);
+                glUniform3f(uAlbedoLocation, 0.85f, 0.65f, 0.20f); // doré
+                unitSphere.draw();
+
+                // Les 3 planètes : chacune a son orbite (rayon, vitesse, inclinaison), sa taille et sa couleur
+                const float orbitRadius[3] = {0.8f, 1.1f, 1.4f};
+                const float orbitSpeed[3] = {1.6f, -1.0f, 0.7f}; // radians par seconde (négatif : sens inverse)
+                const float orbitTilt[3] = {20.f, -15.f, 35.f};  // inclinaison de l'orbite (degrés)
+                const float planetRadius[3] = {0.12f, 0.15f, 0.10f};
+                const glm::vec3 planetColor[3] = {glm::vec3(0.90f, 0.82f, 0.66f), glm::vec3(0.66f, 0.47f, 0.30f),
+                                                  glm::vec3(0.40f, 0.25f, 0.14f)};
+                for (int i = 0; i < 3; ++i)
+                {
+                    // Transformations hiérarchiques, à lire de bas en haut :
+                    // la planète est agrandie, tourne sur elle-même, est écartée du centre,
+                    // tourne autour du centre, son orbite est inclinée, puis le tout suit le centre qui flotte.
+                    glm::mat4 planetModel = glm::translate(glm::mat4(1.f), kineticCenter);
+                    planetModel = glm::rotate(planetModel, glm::radians(orbitTilt[i]), glm::vec3(1.f, 0.f, 0.f));
+                    planetModel = glm::rotate(planetModel, animationTime * orbitSpeed[i], glm::vec3(0.f, 1.f, 0.f));
+                    planetModel = glm::translate(planetModel, glm::vec3(orbitRadius[i], 0.f, 0.f));
+                    planetModel = glm::rotate(planetModel, animationTime * 4.f, glm::vec3(0.f, 1.f, 0.f));
+                    planetModel = glm::scale(planetModel, glm::vec3(planetRadius[i]));
+                    setMatrices(planetModel);
+                    glUniform3fv(uAlbedoLocation, 1, glm::value_ptr(planetColor[i]));
+                    unitSphere.draw();
+                }
+
+                /* --- Le cadre du miroir (salle 2) : un panneau sombre, un peu plus grand que le miroir --- */
+                glm::mat4 frameModel = glm::translate(glm::mat4(1.f), glm::vec3(MIRROR_X + 0.06f, MIRROR_CENTER.y - MIRROR_HEIGHT / 2.f - 0.15f, MIRROR_CENTER.z));
+                frameModel = glm::scale(frameModel, glm::vec3(0.1f, MIRROR_HEIGHT + 0.3f, (MIRROR_WIDTH + 0.3f) / 0.8f));
+                setMatrices(frameModel);
+                glUniform3f(uAlbedoLocation, 0.25f, 0.18f, 0.12f); // bois sombre
+                pedestal.draw();
+
+                /* --- 3. Les lampes, dessinées comme de petites sphères lumineuses --- */
+                glUniform1i(uIsLightBulbLocation, GL_TRUE);
+                for (int i = 0; i < NB_LIGHTS; ++i)
+                {
+                    if (lightColors[i] == glm::vec3(0.f))
+                        continue; // lampe éteinte : on ne la dessine pas
+
+                    // Model : on place la sphère à la position de la lampe
+                    setMatrices(glm::translate(glm::mat4(1.f), lightPositions[i]));
+                    // Couleur affichée : celle de la lampe, ramenée à une couleur visible (max 1)
+                    glUniform3fv(uBulbColorLocation, 1, glm::value_ptr(glm::min(lightColors[i], glm::vec3(1.f))));
+                    lightBulb.draw();
+                }
             };
 
-            const glm::vec3 MARBLE(0.92f, 0.90f, 0.86f); // marbre blanc
-            const glm::vec3 BRONZE(0.55f, 0.38f, 0.22f); // bronze
+            /* --- A. Rendu normal de la scène --- */
+            drawScene(view, camera.getPosition());
 
-            // Salle 1 : Hermès et Athéna, de part et d'autre de la salle, tournés vers le passage
-            drawArtwork(*hermes, -14.f, -5.f, 0.9f, 1.15f, 90.f, MARBLE);
-            drawArtwork(*athena, -14.f, 5.f, 0.9f, 1.2f, 90.f, MARBLE);
+            /* --- B. Le miroir de la salle 2 (technique du stencil buffer) --- */
+            // Le stencil buffer est un "pochoir" : un calque invisible où l'on marque certains pixels.
+            // 1) On marque (valeur 1) les pixels où le miroir est visible, sans rien dessiner à l'écran.
+            glm::mat4 mirrorModel = glm::translate(glm::mat4(1.f), MIRROR_CENTER);
+            mirrorModel = glm::rotate(mirrorModel, glm::radians(-90.f), glm::vec3(0.f, 1.f, 0.f)); // tourné vers -X
+            glm::mat4 mirrorMVP = projection * view * mirrorModel;
 
-            // Salle 2 : la Nymphe et le buste de Platon, tournés vers le passage
-            drawArtwork(*nymph, 14.f, -5.f, 0.9f, 1.6f, -90.f, BRONZE);
-            drawArtwork(*plato, 14.f, 5.f, 1.1f, 1.6f, -90.f, MARBLE);
+            program.use();
+            glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(mirrorMVP));
+            glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(mirrorModel));
 
-            /* --- L'objet animé de la salle 1 : une sculpture "système planétaire" --- */
-            // Un socle, une sphère dorée qui flotte en montant et descendant et qui "respire",
-            // et 3 petites planètes qui tournent autour sur des orbites inclinées, à des vitesses différentes.
-            const glm::vec3 KINETIC_BASE(-18.f, 0.f, -8.f); // dans le coin nord-ouest de la salle 1
+            glEnable(GL_STENCIL_TEST);
+            glStencilFunc(GL_ALWAYS, 1, 0xFF);         // chaque pixel dessiné...
+            glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE); // ...reçoit la valeur 1 dans le pochoir
+            glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); // n'écrit aucune couleur
+            glDepthMask(GL_FALSE);                               // n'écrit aucune profondeur
+            mirrorSurface.draw(); // le test de profondeur reste actif : une statue devant le miroir le cache
+            glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+            glDepthMask(GL_TRUE);
 
-            glm::mat4 kineticPedestalModel = glm::translate(glm::mat4(1.f), KINETIC_BASE);
-            kineticPedestalModel = glm::scale(kineticPedestalModel, glm::vec3(1.f, 0.9f, 1.f));
-            setMatrices(kineticPedestalModel);
-            glUniform3f(uAlbedoLocation, 0.40f, 0.40f, 0.43f);
-            pedestal.draw();
+            // 2) On redessine toute la scène vue "à travers" le miroir, uniquement sur les pixels marqués.
+            //    Matrice de réflexion par rapport au plan du miroir (x = MIRROR_X) : x devient 2 * MIRROR_X - x
+            glm::mat4 reflection = glm::translate(glm::mat4(1.f), glm::vec3(2.f * MIRROR_X, 0.f, 0.f));
+            reflection = glm::scale(reflection, glm::vec3(-1.f, 1.f, 1.f));
+            glm::mat4 reflectedView = view * reflection;
+            glm::vec3 reflectedCamera = glm::vec3(reflection * glm::vec4(camera.getPosition(), 1.f));
 
-            // Centre de la sculpture : il flotte au-dessus du socle en suivant une sinusoïde
-            glm::vec3 kineticCenter = KINETIC_BASE + glm::vec3(0.f, 1.7f + 0.25f * glm::sin(animationTime * 1.5f), 0.f);
+            glClear(GL_DEPTH_BUFFER_BIT);           // le reflet a sa propre profondeur
+            glStencilFunc(GL_EQUAL, 1, 0xFF);       // on ne dessine que là où le pochoir vaut 1
+            glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP); // sans modifier le pochoir
 
-            // Sphère centrale : sa taille varie légèrement (elle "respire")
-            float coreRadius = 0.35f * (1.f + 0.1f * glm::sin(animationTime * 3.f));
-            glm::mat4 coreModel = glm::translate(glm::mat4(1.f), kineticCenter);
-            coreModel = glm::scale(coreModel, glm::vec3(coreRadius));
-            setMatrices(coreModel);
-            glUniform3f(uAlbedoLocation, 0.85f, 0.65f, 0.20f); // doré
-            unitSphere.draw();
+            // Tout ce qui est DERRIÈRE le miroir (le mur du fond, le cadre) ne doit pas apparaître
+            // dans le reflet : le shader l'ignore (voir uIsReflection dans museum.fs.glsl)
+            program.use();
+            glUniform1i(uIsReflectionLocation, GL_TRUE);
+            glUniform1f(uMirrorXLocation, MIRROR_X);
+            drawScene(reflectedView, reflectedCamera);
+            program.use();
+            glUniform1i(uIsReflectionLocation, GL_FALSE);
 
-            // Les 3 planètes : chacune a son orbite (rayon, vitesse, inclinaison), sa taille et sa couleur
-            const float orbitRadius[3] = {0.8f, 1.1f, 1.4f};
-            const float orbitSpeed[3] = {1.6f, -1.0f, 0.7f}; // radians par seconde (négatif : sens inverse)
-            const float orbitTilt[3] = {20.f, -15.f, 35.f};  // inclinaison de l'orbite (degrés)
-            const float planetRadius[3] = {0.12f, 0.15f, 0.10f};
-            // Couleurs des planètes 
-            const glm::vec3 planetColor[3] = {glm::vec3(0.90f, 0.82f, 0.66f),  // beige clair (sable)
-                                              glm::vec3(0.66f, 0.47f, 0.30f),  // marron moyen (caramel)
-                                              glm::vec3(0.40f, 0.25f, 0.14f)}; // marron foncé (chocolat)
-            for (int i = 0; i < 3; ++i)
-            {
-                // Transformations hiérarchiques, à lire de bas en haut :
-                // la planète est agrandie, tourne sur elle-même, est écartée du centre,
-                // tourne autour du centre, son orbite est inclinée, puis le tout suit le centre qui flotte.
-                glm::mat4 planetModel = glm::translate(glm::mat4(1.f), kineticCenter);
-                planetModel = glm::rotate(planetModel, glm::radians(orbitTilt[i]), glm::vec3(1.f, 0.f, 0.f));
-                planetModel = glm::rotate(planetModel, animationTime * orbitSpeed[i], glm::vec3(0.f, 1.f, 0.f));
-                planetModel = glm::translate(planetModel, glm::vec3(orbitRadius[i], 0.f, 0.f));
-                planetModel = glm::rotate(planetModel, animationTime * 4.f, glm::vec3(0.f, 1.f, 0.f));
-                planetModel = glm::scale(planetModel, glm::vec3(planetRadius[i]));
-                setMatrices(planetModel);
-                glUniform3fv(uAlbedoLocation, 1, glm::value_ptr(planetColor[i]));
-                unitSphere.draw();
-            }
+            // 3) Une légère teinte bleutée par-dessus le reflet : on voit que c'est du verre
+            program.use();
+            glUniformMatrix4fv(uMVPMatrixLocation, 1, GL_FALSE, glm::value_ptr(mirrorMVP));
+            glUniformMatrix4fv(uModelMatrixLocation, 1, GL_FALSE, glm::value_ptr(mirrorModel));
+            glUniform1i(uIsLightBulbLocation, GL_TRUE); // couleur unie, sans éclairage
+            glUniform3f(uBulbColorLocation, 0.75f, 0.85f, 0.95f);
+            glEnable(GL_BLEND);
+            glBlendColor(0.f, 0.f, 0.f, 0.15f);                            // 15 % de teinte...
+            glBlendFunc(GL_CONSTANT_ALPHA, GL_ONE_MINUS_CONSTANT_ALPHA);   // ...85 % de reflet
+            mirrorSurface.draw();
+            glDisable(GL_BLEND);
+            glUniform1i(uIsLightBulbLocation, GL_FALSE);
 
-            /* --- 3. Les lampes, dessinées comme de petites sphères lumineuses --- */
-            glUniform1i(uIsLightBulbLocation, GL_TRUE);
-            for (int i = 0; i < NB_LIGHTS; ++i)
-            {
-                if (lightColors[i] == glm::vec3(0.f))
-                    continue; // lampe éteinte : on ne la dessine pas
-
-                // Model : on place la sphère à la position de la lampe
-                setMatrices(glm::translate(glm::mat4(1.f), lightPositions[i]));
-                // Couleur affichée : celle de la lampe, ramenée à une couleur visible (max 1)
-                glUniform3fv(uBulbColorLocation, 1, glm::value_ptr(glm::min(lightColors[i], glm::vec3(1.f))));
-                lightBulb.draw();
-            }
+            glDisable(GL_STENCIL_TEST);
 
             glfwSwapBuffers(window);
             glfwPollEvents();
