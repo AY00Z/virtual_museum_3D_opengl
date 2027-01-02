@@ -2,9 +2,7 @@
 
 #include <glimac/glm.hpp>
 
-// Caméra à la première personne (FPS) : une position + deux angles
-//  - yaw   : rotation gauche / droite (autour de l'axe Y), en degrés
-//  - pitch : regarder en haut / en bas, en degrés, limité à [-89, 89]
+
 class Camera
 {
 public:
@@ -13,9 +11,6 @@ public:
     // Tourne la tête (valeurs en degrés)
     void rotate(float deltaYaw, float deltaPitch);
 
-    // Se déplace sur le plan horizontal : la hauteur des yeux ne change jamais
-    //  forward > 0 : avancer, < 0 : reculer
-    //  right   > 0 : aller à droite, < 0 : aller à gauche
     void move(float forward, float right);
 
     // Matrice View à envoyer au shader

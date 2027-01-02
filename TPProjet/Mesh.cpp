@@ -1,7 +1,7 @@
 #include "Mesh.hpp"
 #include <cstddef>
 
-// Emplacements des attributs : doivent correspondre aux "layout(location = ...)" du vertex shader
+// Emplacements des attributs 
 static const GLuint VERTEX_ATTR_POSITION = 0;
 static const GLuint VERTEX_ATTR_NORMAL = 1;
 static const GLuint VERTEX_ATTR_TEXCOORDS = 2;

@@ -84,8 +84,7 @@ void main() {
     vec3 N = normalize(vWorldNormal);
     vec3 albedo = uAlbedo;
 
-    // Salle 1 : si l'objet a une texture, sa couleur vient de l'image
-    // (la salle 2, en flat painting, garde ses couleurs unies)
+
     if (uUseTexture && vWorldPosition.x < BOUNDARY_X)
         albedo = texture(uTexture, vTexCoords * uTextureScale).rgb;
 

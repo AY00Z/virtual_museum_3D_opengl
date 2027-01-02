@@ -462,11 +462,9 @@ int main(int /*argc*/, char **argv)
             /* --- A. Rendu normal de la scène --- */
             drawScene(view, camera.getPosition());
 
-            /* --- B. Le miroir de la salle 2 (technique du stencil buffer) --- */
-            // Le stencil buffer est un "pochoir" : un calque invisible où l'on marque certains pixels.
-            // 1) On marque (valeur 1) les pixels où le miroir est visible, sans rien dessiner à l'écran.
+            /* --- B. Le miroir de la salle 2 --- */
             glm::mat4 mirrorModel = glm::translate(glm::mat4(1.f), MIRROR_CENTER);
-            mirrorModel = glm::rotate(mirrorModel, glm::radians(-90.f), glm::vec3(0.f, 1.f, 0.f)); // tourné vers -X
+            mirrorModel = glm::rotate(mirrorModel, glm::radians(-90.f), glm::vec3(0.f, 1.f, 0.f)); 
             glm::mat4 mirrorMVP = projection * view * mirrorModel;
 
             program.use();
@@ -475,7 +473,7 @@ int main(int /*argc*/, char **argv)
 
             glEnable(GL_STENCIL_TEST);
             glStencilFunc(GL_ALWAYS, 1, 0xFF);         // chaque pixel dessiné...
-            glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE); // ...reçoit la valeur 1 dans le pochoir
+            glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE); // reçoit la valeur 1 dans le pochoir
             glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); // n'écrit aucune couleur
             glDepthMask(GL_FALSE);                               // n'écrit aucune profondeur
             mirrorSurface.draw(); // le test de profondeur reste actif : une statue devant le miroir le cache

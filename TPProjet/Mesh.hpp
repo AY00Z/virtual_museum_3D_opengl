@@ -5,8 +5,7 @@
 #include <vector>
 #include "Vertex3D.hpp"
 
-// Un maillage = un VBO (les sommets) + un IBO (les indices) + un VAO (la description)
-// Il crée ses buffers à la construction et les libère à la destruction.
+
 class Mesh
 {
 public:
